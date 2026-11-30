@@ -58,7 +58,7 @@ footer{border-top:1px solid var(--line);padding:2rem 0;color:var(--mute);font-si
 
 .tilt{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(var(--ty,0px));transform-style:preserve-3d;transition:transform .25s ease-out,opacity .7s,background .3s,box-shadow .3s}
 .js .rv{opacity:0;--ty:28px;transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
-.js .rv:not(.tilt){transform:translateY(var(--ty,0px))}
+.js .rv:not(.tilt){transform:translate(var(--bx,0px),var(--by,0px)) translateY(var(--ty,0px))}
 .js .rv.in{opacity:1;--ty:0px}
 
 .row.tilt,.proj.tilt{padding-inline:1rem;margin-inline:-1rem;border-radius:12px}
@@ -75,3 +75,35 @@ footer{border-top:1px solid var(--line);padding:2rem 0;color:var(--mute);font-si
 .mail.on .verdict{background:color-mix(in srgb,var(--bad) 10%,var(--card));padding:.8rem 1rem;border-radius:8px;box-shadow:0 18px 30px -16px rgba(0,0,0,.45)}
 
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.tilt,.js .rv{transition:none}}
+
+/* ---------- Buttons, contact, icons ---------- */
+.btn{position:relative;overflow:hidden;cursor:pointer;font:inherit;font-weight:700;line-height:1.4;transition:box-shadow .25s,background .25s,color .25s,border-color .25s}
+button.btn{background:transparent}
+.btn::after{content:"";position:absolute;top:0;left:-70%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent);transform:skewX(-20deg);transition:left .6s;pointer-events:none}
+.btn:hover::after{left:140%}
+.btn:hover{transform:translateY(-2px)}
+.js .btn.rv.in:hover{--ty:-2px}
+.js .btn.rv{transition:opacity .7s ease,transform .2s ease-out,box-shadow .25s,background .25s,color .25s,border-color .25s}
+.btn.p:hover,.btn.p:focus-visible{box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 24%,transparent),0 12px 30px -8px var(--accent)}
+.btn.s:hover,.btn.s:focus-visible{background:var(--ink);color:var(--bg);box-shadow:0 0 0 4px color-mix(in srgb,var(--ink) 14%,transparent),0 12px 26px -10px var(--ink)}
+.btn:active{transform:translateY(0) scale(.98)}
+
+.cbox{position:relative;display:grid;grid-template-columns:1.1fr 1fr;gap:2rem;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:2.2rem;overflow:hidden;transition:border-color .3s,box-shadow .3s}
+.cbox::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .35s;background:radial-gradient(460px circle at var(--mx,70%) var(--my,0%),color-mix(in srgb,var(--accent) 22%,transparent),transparent 65%)}
+.cbox:hover{border-color:color-mix(in srgb,var(--accent) 55%,var(--line));box-shadow:0 26px 50px -30px var(--accent)}
+.cbox:hover::before{opacity:1}
+.cbox>*{position:relative}
+.ctext h3{font-size:1.7rem;letter-spacing:-.02em;margin:0 0 .6rem}
+.ctext p{margin:0;color:var(--mute);max-width:40ch}
+.cact{display:flex;flex-direction:column;gap:1.4rem}
+.cbtns{display:flex;flex-wrap:wrap}
+.cbtns .btn{margin-bottom:0}
+.social{display:flex;gap:.8rem;flex-wrap:wrap}
+.social a{position:relative;display:grid;place-items:center;width:50px;height:50px;border-radius:50%;background:var(--bg);border:1px solid var(--line);color:var(--ink);transform:translate(var(--bx,0px),var(--by,0px));transition:transform .2s ease-out,background .25s,color .25s,border-color .25s,box-shadow .25s}
+.social svg{width:22px;height:22px}
+.social a:hover,.social a:focus-visible{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 0 0 5px color-mix(in srgb,var(--accent) 24%,transparent),0 14px 30px -8px var(--accent)}
+.social a::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 10px);left:50%;transform:translate(-50%,6px);background:var(--ink);color:var(--bg);font-size:.78rem;font-weight:700;padding:.25rem .6rem;border-radius:6px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
+.social a:hover::after,.social a:focus-visible::after{opacity:1;transform:translate(-50%,0)}
+.cact .note{margin:0;min-height:1.2em;color:var(--accent);font-weight:700}
+@media (max-width:760px){.cbox{grid-template-columns:1fr;padding:1.5rem}}
+@media (prefers-reduced-motion:reduce){.btn::after{display:none}.social a::after{transition:none}}

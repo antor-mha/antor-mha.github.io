@@ -7,6 +7,16 @@
   });}
   var y=document.getElementById('yr');if(y)y.textContent=new Date().getFullYear();
 
+  var cp=document.getElementById('copy'),cm=document.getElementById('copied');
+  if(cp){cp.addEventListener('click',function(){
+    var t=cp.getAttribute('data-email'),done=function(ok){
+      cm.textContent=ok?'Email copied to clipboard':'Press Ctrl+C to copy: '+t;
+      setTimeout(function(){cm.textContent='';},2200);
+    };
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){done(true);},function(){done(false);});}
+    else{done(false);}
+  });}
+
   if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   var de=document.documentElement,fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
   de.classList.add('js');
@@ -67,6 +77,22 @@
     });
     el.addEventListener('pointerleave',function(){
       el.style.setProperty('--rx','0deg');el.style.setProperty('--ry','0deg');
+    });
+  });
+
+  /* magnetic buttons and icons, cursor glow on the contact panel */
+  document.querySelectorAll('.btn,.social a').forEach(function(el){
+    el.addEventListener('pointermove',function(e){
+      var r=el.getBoundingClientRect();
+      var dx=(e.clientX-(r.left+r.width/2))*.22,dy=(e.clientY-(r.top+r.height/2))*.3;
+      el.style.setProperty('--bx',dx.toFixed(1)+'px');el.style.setProperty('--by',dy.toFixed(1)+'px');
+    });
+    el.addEventListener('pointerleave',function(){el.style.setProperty('--bx','0px');el.style.setProperty('--by','0px');});
+  });
+  document.querySelectorAll('.glow').forEach(function(el){
+    el.addEventListener('pointermove',function(e){
+      var r=el.getBoundingClientRect();
+      el.style.setProperty('--mx',(e.clientX-r.left)+'px');el.style.setProperty('--my',(e.clientY-r.top)+'px');
     });
   });
 })();
